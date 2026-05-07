@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Spotify Clone</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/">
+            <i class="fab fa-spotify"></i> Spotify Clone
+        </a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link" href="/login">Login</a>
+            <a class="nav-link" href="/register">Register</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <div class="jumbotron text-center">
+            <h1 class="display-4">Welcome to Spotify Clone</h1>
+            <p class="lead">Discover and enjoy your favorite music</p>
+            <a class="btn btn-success btn-lg" href="/register">Get Started</a>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6">
+                <h2>Featured Songs</h2>
+                <div class="song-list">
+                    <% if (songs && songs.length > 0) { %>
+                        <% songs.slice(0, 4).forEach(song => { %>
+                            <div class="song-item">
+                                <img src="<%= song.cover_art %>" class="song-cover" alt="Cover">
+                                <div class="song-info">
+                                    <h5><%= song.title %></h5>
+                                    <p><%= song.artist %> • <%= song.album %></p>
+                                </div>
+                                <button class="play-btn" onclick="playSong('<%= song.file_path %>')"><i class="fas fa-play"></i></button>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="text-muted">No featured songs found.</p>
+                    <% } %>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <h2>Popular Playlists</h2>
+                <div class="playlist-list">
+                    <% if (playlists && playlists.length > 0) { %>
+                        <% playlists.forEach(playlist => { %>
+                            <div class="playlist-card">
+                                <img src="<%= playlist.cover_art %>" alt="Playlist" class="playlist-cover">
+                                <div class="playlist-details">
+                                    <h5><%= playlist.name %></h5>
+                                    <p><%= playlist.description %></p>
+                                    <p class="text-muted small"><%= playlist.song_count || 0 %> songs</p>
+                                    <a href="/playlists/<%= playlist.id %>" class="btn btn-success btn-sm">View</a>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="text-muted">No playlists available yet.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>

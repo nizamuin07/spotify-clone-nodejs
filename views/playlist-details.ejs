@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= playlist.name %> - Spotify Clone</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/home">
+            <i class="fab fa-spotify"></i> Spotify Clone
+        </a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link" href="/home">Home</a>
+            <a class="nav-link" href="/playlists">Playlists</a>
+            <a class="nav-link" href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1><%= playlist.name %></h1>
+        <p class="text-muted"><%= playlist.song_count %> songs</p>
+
+        <div class="song-list">
+            <% if (songs && songs.length > 0) { %>
+                <% songs.forEach(song => { %>
+                    <div class="song-item">
+                        <img src="<%= song.cover_art %>" alt="Cover" class="song-cover">
+                        <div class="song-info">
+                            <h5><%= song.title %></h5>
+                            <p><%= song.artist %></p>
+                        </div>
+                        <button class="play-btn" onclick="playSong('<%= song.file_path %>')">
+                            <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <p class="text-muted">No songs found in this playlist yet.</p>
+            <% } %>
+        </div>
+
+        <div id="now-playing" class="mt-4">
+            <h3>Now Playing</h3>
+            <audio id="audio-player" controls style="width: 100%;"></audio>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home - Spotify Clone</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/home">
+            <i class="fab fa-spotify"></i> Spotify Clone
+        </a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link" href="/home">Home</a>
+            <a class="nav-link" href="/playlists">Playlists</a>
+            <a class="nav-link" href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1>Welcome, <%= username %>!</h1>
+        <form class="search-form mt-4" method="GET" action="/home">
+            <div class="input-group">
+                <input type="text" name="search" class="form-control" placeholder="Search songs or artists" value="<%= search || '' %>">
+                <div class="input-group-append">
+                    <button class="btn btn-success" type="submit">Search</button>
+                </div>
+            </div>
+        </form>
+        <% if (search) { %>
+            <p class="text-muted mt-2">Showing results for "<%= search %>"</p>
+        <% } %>
+        <% if (typeof error !== 'undefined') { %>
+            <div class="alert alert-warning mt-3"><%= error %></div>
+        <% } %>
+        
+        <div class="row">
+            <div class="col-md-8">
+                <h2>Featured Songs</h2>
+                <div class="song-list">
+                    <% if (songs && songs.length > 0) { %>
+                        <% songs.forEach(song => { %>
+                            <div class="song-item">
+                                <img src="<%= song.cover_art %>" alt="Cover" class="song-cover">
+                                <div class="song-info">
+                                    <h5><%= song.title %></h5>
+                                    <p><%= song.artist %> • <%= song.album %></p>
+                                </div>
+                                <button class="play-btn" onclick="playSong('<%= song.file_path %>')">
+                                    <i class="fas fa-play"></i>
+                                </button>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="text-muted">No songs available yet.</p>
+                    <% } %>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <h2>Now Playing</h2>
+                <div id="now-playing">
+                    <audio id="audio-player" controls style="width: 100%;"></audio>
+                </div>
+
+                <h2 class="mt-4">Popular Playlists</h2>
+                <div class="playlist-list">
+                    <% if (playlists && playlists.length > 0) { %>
+                        <% playlists.forEach(playlist => { %>
+                            <div class="playlist-card">
+                                <img src="<%= playlist.cover_art %>" alt="Playlist" class="playlist-cover">
+                                <div class="playlist-details">
+                                    <h5><%= playlist.name %></h5>
+                                    <p><%= playlist.description %></p>
+                                    <p class="text-muted small"><%= playlist.song_count %> songs</p>
+                                    <a href="/playlists/<%= playlist.id %>" class="btn btn-success btn-sm">View playlist</a>
+                                </div>
+                            </div>
+                        <% }); %>
+                    <% } else { %>
+                        <p class="text-muted">No playlists available yet.</p>
+                    <% } %>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+    <script src="/js/script.js"></script>
+</body>
+</html>

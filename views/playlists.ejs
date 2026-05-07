@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Playlists - Spotify Clone</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="/home">
+            <i class="fab fa-spotify"></i> Spotify Clone
+        </a>
+        <div class="navbar-nav ml-auto">
+            <a class="nav-link" href="/home">Home</a>
+            <a class="nav-link" href="/playlists">Playlists</a>
+            <a class="nav-link" href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container mt-5">
+        <h1>Playlists</h1>
+        <p class="text-muted">Browse custom playlists and open them while you listen.</p>
+        <% if (typeof error !== 'undefined' && error) { %>
+            <div class="alert alert-warning mt-3"><%= error %></div>
+        <% } %>
+
+        <div class="row">
+            <% if (playlists && playlists.length > 0) { %>
+                <% playlists.forEach(playlist => { %>
+                    <div class="col-md-4">
+                        <div class="playlist-card">
+                            <img src="<%= playlist.cover_art %>" alt="Playlist cover" class="playlist-cover">
+                            <div class="playlist-details">
+                                <h5><%= playlist.name %></h5>
+                                <p><%= playlist.description %></p>
+                                <p class="text-muted small"><%= playlist.song_count %> songs</p>
+                                <a href="/playlists/<%= playlist.id %>" class="btn btn-success btn-sm">View playlist</a>
+                            </div>
+                        </div>
+                    </div>
+                <% }); %>
+            <% } else { %>
+                <div class="col-12">
+                    <p class="text-muted">No playlists found. Add your own playlist feature soon.</p>
+                </div>
+            <% } %>
+        </div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+</body>
+</html>
